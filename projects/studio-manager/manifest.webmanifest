@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "背多分工作室 · 作品演示",
+  "short_name": "工作室演示",
+  "description": "合成示例数据，可在自己的浏览器体验学生排课、教练薪资与收益核算。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#007aff",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

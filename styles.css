@@ -785,6 +785,19 @@ main {
   background: #eadfd8;
 }
 
+.studio-visual {
+  background: linear-gradient(145deg, #e0eafa, #f5f8fb 70%);
+  padding: 28px;
+}
+
+.studio-visual img {
+  width: min(100%, 540px);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 16px 38px rgba(23, 59, 115, 0.14);
+}
+
 .nailmuse-visual img {
   position: absolute;
   inset: 0;
