@@ -455,8 +455,8 @@ function maybePromptTrial(student) {
   },50);
 }
 
-function input(label,name,value,type="text",required=false) { return `<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}" ${required?"required":""} ${type==="number"?'step="0.01" inputmode="decimal"':""}></label>`; }
-function textarea(label,name,value) { return `<label class="field-wide">${esc(label)}<textarea name="${name}">${esc(value)}</textarea></label>`; }
+function input(label,name,value,type="text",required=false) { return `<label>${esc(label)}<input name="${esc(name)}" type="${esc(type)}" value="${esc(value)}" ${required?"required":""} maxlength="100" ${type==="number"?(name==="quantity"?'min="1" max="10000" step="1" inputmode="numeric"':'min="-10000000" max="10000000" step="0.01" inputmode="decimal"'):""}></label>`; }
+function textarea(label,name,value) { return `<label class="field-wide">${esc(label)}<textarea name="${esc(name)}" maxlength="2000">${esc(value)}</textarea></label>`; }
 
 function openDialog(title,body,onSave,closeLabel="取消",saveLabel="保存") {
   closeDialog();
