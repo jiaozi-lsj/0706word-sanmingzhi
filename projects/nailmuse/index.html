@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/projects/nailmuse/">
+  <meta name="theme-color" content="#f9f6f4"><title>NAILMUSE · 指间试验室</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./studio.css">
+  <script defer src="./hand-ai.js"></script><script defer src="./sample-contours.js"></script><script defer src="./render.js"></script><script defer src="./studio.js"></script>
+</head>
+<body>
+  <header><div class="bar"><a class="wordmark" href="#studio">Nailmuse<span>✳</span></a><nav><a class="current" href="#studio">试戴工作台</a><a href="#collection">灵感手册</a></nav><button class="export" id="export">↓　保存效果图</button></div></header>
+  <main id="studio">
+    <div class="heading"><div><p class="kicker">NAIL ATELIER</p><h1>指间<span>试验室</span><i>.</i></h1></div><p>用你的双手，试一试下一款美甲。</p></div>
+    <div class="workspace">
+      <section class="preview card"><div class="panel-title"><h2>试戴预览</h2><button class="text-btn" id="upload">＋ 更换手部照片</button></div>
+        <div class="stage" id="stage"><canvas id="view" aria-label="手部照片和当前试戴效果"></canvas>
+          <div class="hands" aria-label="选择左右手"><button data-hand="left">左手</button><button data-hand="right">右手</button></div>
+          <button class="zoom" id="zoom" aria-label="切换取景大小" title="切换取景大小">⛶</button>
+          <div class="stage-tools"><button id="compare">◐　查看原图</button><button id="calibrate">⌖　校准甲缘</button></div>
+        </div>
+        <div class="finger-line"><b>编辑手指</b><div id="fingers" class="chips"></div></div><p id="fitHint" class="fit-hint" hidden></p>
+      </section>
+      <section class="settings card"><div class="mode-switch"><button data-mode="design">自由设计</button><button data-mode="transfer">参考图换款</button></div>
+        <div id="design"><div class="group"><h3>甲型</h3><div class="shape-list" id="shapes"></div></div>
+          <div class="group"><h3>长度</h3><div class="lengths" id="lengths"></div></div>
+          <div class="group"><h3>基础颜色 <small id="colorName"></small></h3><div class="colors" id="colors"></div></div>
+          <div class="group"><div class="group-tabs"><button data-tab="finish">底层质感</button><button data-tab="decor">指尖装饰</button></div><div id="finishes" class="pills"></div><div id="decors" class="pills" hidden></div></div>
+        </div>
+        <div id="transfer" hidden><h3>从照片中试戴款式</h3><p>选一张能看清甲面的参考图。识别后可逐指调整取样，再套用到当前手。</p>
+          <label class="file-button">＋ 选择参考图<input type="file" id="refFile" accept="image/*"></label>
+          <div id="refEditor" hidden><div class="ref-controls"><label>取样手指 <select id="refFinger"></select></label><button id="refReset">重新标点</button></div>
+            <canvas id="refCanvas" aria-label="参考图，依次点选甲尖和甲根"></canvas>
+            <label class="slider">取样宽度 <input type="range" min="15" max="120" value="58" id="refWidth"></label>
+            <p id="refHint" role="status"></p><button class="filled" id="applyRef" disabled>套用到当前手</button>
+          </div>
+        </div>
+        <div class="formula"><div class="polish-dot" id="polish"></div><div><small>当前配方</small><b id="recipe"></b></div><button id="reset" title="重置当前选中手指">重置</button></div>
+      </section>
+    </div>
+    <section id="collection"><div class="collection-title"><div><p class="kicker">THE EDIT</p><h2>灵感手册</h2></div><span>选一款，试到当前手上</span></div><div id="looks"></div>
+      <a class="source" href="https://fe.xiaohongshu.com/ditto/vincent/5a479c2148844a73acc61736c30b8f05?fullscreen=true" target="_blank" rel="noopener noreferrer">粉蓝配色灵感 · 小红书 ↗</a></section>
+  </main><footer><span class="wordmark">Nailmuse<span>✳</span></span><a href="/#projects">← 返回作品集</a></footer>
+  <dialog id="uploadDialog"><div class="panel-title"><h2>我的双手</h2><button id="closeDialog" aria-label="关闭">×</button></div><p>每张照片放一只手，手背朝上、指尖分开。上传后可以校准每枚指甲。</p>
+    <div class="upload-pair"><label>左手照片<input data-upload="left" type="file" accept="image/*"></label><label>右手照片<input data-upload="right" type="file" accept="image/*"></label></div><button class="text-btn" id="restore">使用当前手的样例照片</button></dialog>
+  <div id="notice" role="status"></div>
+</body></html>

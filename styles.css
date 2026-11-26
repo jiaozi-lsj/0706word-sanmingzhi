@@ -781,6 +781,19 @@ main {
   letter-spacing: 0.08em;
 }
 
+.nailmuse-visual {
+  background: #eadfd8;
+}
+
+.nailmuse-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
 .dashboard-visual::before,
 .image-visual::before {
   position: absolute;
